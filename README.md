@@ -1,14 +1,26 @@
 # test_rv
 A repo to test how easy or difficult it is to work with rv
 
-## Instalation of rv
+## Build a container setup that comes with R and rv
 
-Past the following into the console
+Paste again into the console:
 
 ```bash
-# Install rv
-curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash
+mkdir -p .devcontainer && cat > .devcontainer/devcontainer.json << 'EOF'
+{
+    "image": "ghcr.io/rocker-org/devcontainer/r-ver:4",
+    "features": {
+        "ghcr.io/rocker-org/devcontainer-features/r-apt:latest": {}
+    },
+    "postCreateCommand": "curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash"
+}
+EOF
+```
 
-# Check if the instalation worked
+Press `Ctrl+Shift+P` and type `Codespaces: Rebuild Container`. 
+Now we have to test if everything is available.
+
+```bash
+R --version
 rv --version
 ```
