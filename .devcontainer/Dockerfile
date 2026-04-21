@@ -11,10 +11,14 @@ ENV DISABLE_AUTH=true
 # Here we make sure all Ubuntu packages are up to date.
 # And we install git-lfs
 RUN apt-get update && apt-get upgrade -y \
-    && apt-get install -y git-lfs \
+    && apt-get install -y --no-install-recommends \
+        git-lfs \
+        curl \
     && git lfs install \
-    && curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash \
-    && mv /root/.local/bin/rv /usr/local/bin/rv \
+    && curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh \
+        | bash \
+    && find /root /home -name "rv" -type f 2>/dev/null \
+        | xargs -I{} mv {} /usr/local/bin/rv \
     && chmod +x /usr/local/bin/rv
 
 # EXPOSE tells Docker that this container will
