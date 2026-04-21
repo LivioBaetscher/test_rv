@@ -1,15 +1,7 @@
 {
-    "image": "ghcr.io/rocker-org/devcontainer/r-ver:4",
-    "features": {
-        "ghcr.io/rocker-org/devcontainer-features/r-apt:latest": {},
-        "ghcr.io/rocker-org/devcontainer-features/rstudio-server:latest": {}
-    },
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "REditorSupport.r"
-            ]
-        }
+    "name": "Rocker R + RStudio + rv",
+    "build": {
+        "dockerfile": "Dockerfile"
     },
     "forwardPorts": [8787],
     "portsAttributes": {
@@ -18,5 +10,13 @@
             "onAutoForward": "notify"
         }
     },
-    "postCreateCommand": "curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash"
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "REditorSupport.r"
+            ]
+        }
+    },
+    "postCreateCommand": "curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash",
+    "postAttachCommand": "sudo rstudio-server start"
 }
