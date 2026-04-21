@@ -17,6 +17,5 @@
             ]
         }
     },
-    "postCreateCommand": "curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash",
     "postAttachCommand": "sudo rstudio-server start"
 }

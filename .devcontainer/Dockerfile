@@ -12,7 +12,10 @@ ENV DISABLE_AUTH=true
 # And we install git-lfs
 RUN apt-get update && apt-get upgrade -y \
     && apt-get install -y git-lfs \
-    && git lfs install
+    && git lfs install \
+    && curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash \
+    && mv /root/.local/bin/rv /usr/local/bin/rv \
+    && chmod +x /usr/local/bin/rv
 
 # EXPOSE tells Docker that this container will
 # use port 8787. This is where RStudio listens.
