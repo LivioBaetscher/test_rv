@@ -9,7 +9,8 @@ ENV DISABLE_AUTH=true
 
 # RUN executes a shell command when the image is being built.
 # Here we make sure all Ubuntu packages are up to date.
-# And we install git-lfs
+# And we install git-lfs + system dependencies + rv in one layer
+# mv puts rv into /usr/local/bin = system-wide
 RUN apt-get update && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         git-lfs \
