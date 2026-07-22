@@ -22,6 +22,15 @@ RUN apt-get update && apt-get upgrade -y \
         | xargs -I{} mv {} /usr/local/bin/rv \
     && chmod +x /usr/local/bin/rv
 
+# Allow the rstudio user to run sudo without a password.
+# Needed because devcontainer.json sets remoteUser to "rstudio",
+# so the VS Code terminal (and postAttachCommand) runs as that
+# user instead of root, and "sudo rstudio-server start" would
+# otherwise prompt for a password rocker generates internally
+# that we never see.
+RUN echo "rstudio ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/rstudio-nopasswd \
+    && chmod 0440 /etc/sudoers.d/rstudio-nopasswd
+
 # EXPOSE tells Docker that this container will
 # use port 8787. This is where RStudio listens.
 EXPOSE 8787
