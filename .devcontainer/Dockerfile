@@ -20,8 +20,10 @@ RUN apt-get update && apt-get upgrade -y \
         | HOME=/root bash \
     && mv /root/.local/bin/rv /usr/bin/rv \
     && chmod +x /usr/bin/rv \
+    && ln -s /usr/local/bin/R /usr/bin/R \
+    && ln -s /usr/local/bin/Rscript /usr/bin/Rscript \
     && rv --version
-
+    
 # Allow the rstudio user to run sudo without a password.
 # Needed because devcontainer.json sets remoteUser to "rstudio",
 # so the VS Code terminal (and postAttachCommand) runs as that
