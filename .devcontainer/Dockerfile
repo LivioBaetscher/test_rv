@@ -17,10 +17,10 @@ RUN apt-get update && apt-get upgrade -y \
         curl \
     && git lfs install \
     && curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh \
-        | bash \
-    && find /root /home -name "rv" -type f 2>/dev/null \
-        | xargs -I{} mv {} /usr/local/bin/rv \
-    && chmod +x /usr/local/bin/rv
+        | HOME=/root bash \
+    && mv /root/.local/bin/rv /usr/bin/rv \
+    && chmod +x /usr/bin/rv \
+    && rv --version
 
 # Allow the rstudio user to run sudo without a password.
 # Needed because devcontainer.json sets remoteUser to "rstudio",
