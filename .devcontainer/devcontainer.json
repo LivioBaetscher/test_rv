@@ -3,8 +3,8 @@
     "build": {
         "dockerfile": "Dockerfile"
     },
-    "workspaceMount": "source=${localWorkspaceFolder},target=/home/rstudio/test_rv,type=bind,consistency=cached",
-    "workspaceFolder": "/home/rstudio/test_rv",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/home/rstudio/rv-rstudio_container,type=bind,consistency=cached",
+    "workspaceFolder": "/home/rstudio/rv-rstudio_container",
     "remoteUser": "rstudio",
     "forwardPorts": [8787],
     "portsAttributes": {
