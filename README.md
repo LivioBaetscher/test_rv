@@ -10,3 +10,8 @@ This repo allows to play around with the rv-tool.
 docker build -t rv-rstudio .
 docker run --rm -p 8787:8787 -v "$(pwd)":/home/rstudio/rv-rstudio_contaainer rv-rstudio
 ```
+
+### Login to RStudio
+
+- User: rstudio
+- PW: rstudio
